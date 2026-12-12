@@ -123,30 +123,6 @@ function headBlock(base: string, page: PageMeta, opts: { noindex?: boolean } = {
   return [HEAD_START, ...lines, HEAD_END].join('\n    ');
 }
 
-function sitemap(base: string, pages: PageMeta[]): string {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const urls = pages.map((page) => {
-    const depth = page.path === '/' ? 0 : page.path.split('/').length - 1;
-    const priority = ['1.0', '0.8', '0.6'][Math.min(depth, 2)];
-    return [
-      '  <url>',
-      `    <loc>${pageUrl(base, page.path)}</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
-      '    <changefreq>monthly</changefreq>',
-      `    <priority>${priority}</priority>`,
-      '  </url>',
-    ].join('\n');
-  });
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<!-- Generated at build from src/site/routes.ts. Do not hand-edit. -->',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls,
-    '</urlset>',
-    '',
-  ].join('\n');
-}
-
 /**
  * Site plumbing generated from `src/site/config.ts` + `src/site/routes.ts`:
  *
@@ -155,8 +131,9 @@ function sitemap(base: string, pages: PageMeta[]): string {
  * - at build: one prerendered HTML file per real route (`operator/index.html`,
  *   `sanctuary/pod-bay/index.html`, …) carrying that page's own title and
  *   description, so GitHub Pages answers deep links with 200 and link previews
- *   are page-specific; a noindex `404.html` for everything else, which boots
- *   the SPA into its not-found screen; `sitemap-index.xml`; and `robots.txt`.
+ *   are page-specific; and a noindex `404.html` for everything else, which boots
+ *   the SPA into its not-found screen. `sitemap-index.xml` and `robots.txt` are written
+ *   after the build by scripts/make-sitemap.mjs, which lists those pages.
  */
 function sitePlugin(): Plugin {
   let base = '/';
@@ -174,13 +151,6 @@ function sitePlugin(): Plugin {
         HEAD_START,
         headBlock(base, { path: '/', title: SITE.title, description: SITE.description }),
       );
-    },
-    generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}${base}sitemap-index.xml\n`,
-      });
     },
     async closeBundle() {
       if (!isBuild) return;
@@ -213,9 +183,6 @@ function sitePlugin(): Plugin {
           { noindex: true },
         ),
       );
-      // Fixed name and location: the origin's robots.txt (kiarashfa.github.io)
-      // lists `<origin><base>sitemap-index.xml` for every project. Don't rename.
-      writeFileSync(resolve(outDir, 'sitemap-index.xml'), sitemap(base, pages));
     },
   };
 }

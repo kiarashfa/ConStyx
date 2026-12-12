@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run build:sitemap",
+    "build:sitemap": "node scripts/make-sitemap.mjs dist",
     "preview": "vite preview",
     "brand": "node scripts/brand/brand.ts",
     "check": "tsc -b && npm run format:check",
