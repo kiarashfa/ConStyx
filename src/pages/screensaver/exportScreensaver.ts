@@ -34,9 +34,9 @@ export function buildScreensaverHtml(config: RainConfig): string {
     font: 12px/1.5 'Share Tech Mono', 'Cascadia Mono', Consolas, monospace;
     letter-spacing: 0.3em; color: ${accent}; text-shadow: 0 0 8px ${accent};
     opacity: 0; pointer-events: none; white-space: nowrap;
-    animation: constyx-hint 7s ease-out forwards;
+    animation: ConStyx-hint 7s ease-out forwards;
   }
-  @keyframes constyx-hint { 0%, 65% { opacity: 0.55; } 100% { opacity: 0; } }
+  @keyframes ConStyx-hint { 0%, 65% { opacity: 0.55; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { #hint { animation: none; opacity: 0; } }
 </style>
 </head>
@@ -73,7 +73,7 @@ ${rainEngineScript}
 /** Generate and download the standalone screensaver for `config`. */
 export function downloadScreensaver(config: RainConfig): void {
   downloadTextFile(
-    'constyx-screensaver.html',
+    'ConStyx-screensaver.html',
     buildScreensaverHtml(config),
     'text/html;charset=utf-8',
   );

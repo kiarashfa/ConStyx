@@ -17,8 +17,8 @@ export const SITE = {
    * The dev server stays at '/'. Every absolute URL the build emits — assets,
    * canonical/OG links, sitemap, manifest — runs through this.
    */
-  basePath: '/constyx/',
-  repoUrl: 'https://github.com/kiarashfa/constyx',
+  basePath: '/ConStyx/',
+  repoUrl: 'https://github.com/kiarashfa/ConStyx',
   author: 'Kiarash Farajzadehahary',
   /** First year of the project; the footer computes the range from it. */
   copyrightStartYear: 2026,

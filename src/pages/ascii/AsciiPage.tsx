@@ -40,8 +40,8 @@ export function AsciiPage() {
 
   const onDownload = () => {
     if (!hasArt) return;
-    downloadTextFile('constyx-ascii.txt', output + '\n');
-    flash('SAVED // constyx-ascii.txt');
+    downloadTextFile('ConStyx-ascii.txt', output + '\n');
+    flash('SAVED // ConStyx-ascii.txt');
   };
 
   return (

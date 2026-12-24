@@ -1,7 +1,7 @@
 import { defineSite } from './standards/site.ts';
 
 export default defineSite({
-  name: 'constyx',
+  name: 'ConStyx',
   dir: 'dist',
-  base: '/constyx/',
+  base: '/ConStyx/',
 });

@@ -44,7 +44,7 @@ function stripModuleSyntax(source: string): string {
  */
 function rainStandalonePlugin(): Plugin {
   return {
-    name: 'constyx:rain-standalone',
+    name: 'ConStyx:rain-standalone',
     resolveId(id) {
       if (id === RAIN_VIRTUAL_ID) return RAIN_RESOLVED_ID;
     },
@@ -140,7 +140,7 @@ function sitePlugin(): Plugin {
   let outDir = '';
   let isBuild = false;
   return {
-    name: 'constyx:site',
+    name: 'ConStyx:site',
     configResolved(config) {
       base = config.base;
       outDir = resolve(config.root, config.build.outDir);
@@ -163,7 +163,7 @@ function sitePlugin(): Plugin {
       const start = shell.indexOf(HEAD_START);
       const end = shell.indexOf(HEAD_END);
       if (start < 0 || end < start)
-        throw new Error('constyx:site: head markers missing from built index.html');
+        throw new Error('ConStyx:site: head markers missing from built index.html');
       const render = (page: PageMeta, opts?: { noindex?: boolean }) =>
         shell.slice(0, start) + headBlock(base, page, opts) + shell.slice(end + HEAD_END.length);
 

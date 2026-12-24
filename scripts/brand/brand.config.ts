@@ -1,12 +1,12 @@
 import type { BrandConfig } from './brand.ts';
 
 /**
- * Social card of constyx: the one image used for link previews and for the GitHub social preview.
+ * Social card of ConStyx: the one image used for link previews and for the GitHub social preview.
  * Edit the values below and run `npm run brand`; the layout itself is in brand.ts.
  * Paths are relative to the folder that holds `public/`.
  */
 export default {
-  name: 'constyx',
+  name: 'ConStyx',
   // The wordmark as HTML. The families are the ones listed in `fonts`; an accent letter is a coloured span.
   wordmark: `<span style="font-family:Mono;font-weight:400;letter-spacing:.04em;color:#1fe85a">ConSty<span style="color:#f4f1ea">x</span></span>`,
   wordmarkSize: 140,
